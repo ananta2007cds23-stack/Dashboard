@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stats dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="logo">
+        <span class="logo-mark"></span>
+        <span class="logo-text">Pulse</span>
+      </div>
+      <nav class="nav">
+        <a href="#" class="nav-item active">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="1" y="1" width="6" height="6" rx="1.5" fill="currentColor"/><rect x="9" y="1" width="6" height="6" rx="1.5" fill="currentColor" opacity=".4"/><rect x="1" y="9" width="6" height="6" rx="1.5" fill="currentColor" opacity=".4"/><rect x="9" y="9" width="6" height="6" rx="1.5" fill="currentColor" opacity=".4"/></svg>
+          Overview
+        </a>
+        <a href="#" class="nav-item">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 12 L5 8 L8 10 L11 5 L14 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Analytics
+        </a>
+        <a href="#" class="nav-item">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="6" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M2 14c0-3.314 2.686-5 6-5s6 1.686 6 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          Users
+        </a>
+        <a href="#" class="nav-item">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="1" y="3" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M5 7h6M5 10h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          Reports
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="avatar-row">
+          <div class="avatar">AA</div>
+          <div class="avatar-info">
+            <div class="avatar-name">Admin</div>
+            <div class="avatar-role">Workspace owner</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1 class="page-title">Overview</h1>
+          <p class="page-sub">Last 30 days &mdash; updated just now</p>
+        </div>
+        <div class="topbar-actions">
+          <select id="rangeSelect" class="range-select">
+            <option>Last 7 days</option>
+            <option selected>Last 30 days</option>
+            <option>Last 90 days</option>
+          </select>
+          <button class="btn-export" id="exportBtn">Export</button>
+        </div>
+      </header>
+
+      <section class="kpis" id="kpis">
+        <div class="kpi" data-index="0">
+          <div class="kpi-label">Total users</div>
+          <div class="kpi-value" id="kv-users">24,810</div>
+          <div class="kpi-delta up">↑ 12.4% vs prior period</div>
+        </div>
+        <div class="kpi" data-index="1">
+          <div class="kpi-label">Active today</div>
+          <div class="kpi-value" id="kv-active">3,204</div>
+          <div class="kpi-delta up">↑ 5.1%</div>
+        </div>
+        <div class="kpi" data-index="2">
+          <div class="kpi-label">Avg. session</div>
+          <div class="kpi-value" id="kv-session">4m 38s</div>
+          <div class="kpi-delta dn">↓ 0.3%</div>
+        </div>
+        <div class="kpi" data-index="3">
+          <div class="kpi-label">Conversion</div>
+          <div class="kpi-value" id="kv-conv">6.7%</div>
+          <div class="kpi-delta up">↑ 0.8 pts</div>
+        </div>
+      </section>
+
+      <section class="row-two">
+        <div class="card chart-card">
+          <div class="card-header">
+            <span class="card-label">Daily active users</span>
+            <div class="chart-legend">
+              <span><span class="dot" style="background:#4a8cf7"></span>Users</span>
+              <span><span class="dot" style="background:#e0e9ff"></span>Target</span>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="lineChart"></canvas>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="card-label">Traffic sources</span>
+          </div>
+          <div class="bars" id="sourceBars">
+            <div class="bar-row"><div class="bar-name">Organic</div><div class="bar-bg"><div class="bar-fill" style="--w:72%;background:#4a8cf7"></div></div><div class="bar-val">72%</div></div>
+            <div class="bar-row"><div class="bar-name">Direct</div><div class="bar-bg"><div class="bar-fill" style="--w:14%;background:#93b8fc"></div></div><div class="bar-val">14%</div></div>
+            <div class="bar-row"><div class="bar-name">Referral</div><div class="bar-bg"><div class="bar-fill" style="--w:9%;background:#b8cffe"></div></div><div class="bar-val">9%</div></div>
+            <div class="bar-row"><div class="bar-name">Social</div><div class="bar-bg"><div class="bar-fill" style="--w:5%;background:#dce9ff"></div></div><div class="bar-val">5%</div></div>
+          </div>
+          <div class="donut-wrap">
+            <canvas id="donutChart"></canvas>
+          </div>
+          <div class="donut-legend">
+            <span><span class="dot" style="background:#4a8cf7"></span>Organic 72%</span>
+            <span><span class="dot" style="background:#93b8fc"></span>Direct 14%</span>
+            <span><span class="dot" style="background:#b8cffe"></span>Referral 9%</span>
+            <span><span class="dot" style="background:#dce9ff;border:1px solid #c0d0f0"></span>Social 5%</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="row-three">
+        <div class="card">
+          <div class="card-header"><span class="card-label">Top pages</span></div>
+          <div class="list" id="topPages">
+            <div class="list-row"><span class="list-name">/home</span><span class="list-val">8,420 views</span></div>
+            <div class="list-row"><span class="list-name">/pricing</span><span class="list-val">4,110 views</span></div>
+            <div class="list-row"><span class="list-name">/docs</span><span class="list-val">3,280 views</span></div>
+            <div class="list-row"><span class="list-name">/blog</span><span class="list-val">2,940 views</span></div>
+            <div class="list-row"><span class="list-name">/about</span><span class="list-val">1,620 views</span></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><span class="card-label">Devices</span></div>
+          <div class="chart-wrap" style="height:120px">
+            <canvas id="deviceChart"></canvas>
+          </div>
+          <div class="donut-legend" style="justify-content:center;margin-top:10px">
+            <span><span class="dot" style="background:#4a8cf7"></span>Mobile 58%</span>
+            <span><span class="dot" style="background:#93b8fc"></span>Desktop 35%</span>
+            <span><span class="dot" style="background:#dce9ff;border:1px solid #c0d0f0"></span>Tablet 7%</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><span class="card-label">Recent events</span></div>
+          <div class="list" id="eventList">
+            <div class="list-row">
+              <div><div class="list-name">New signup</div><div class="list-time">2 min ago</div></div>
+              <span class="badge badge-success">new</span>
+            </div>
+            <div class="list-row">
+              <div><div class="list-name">Export triggered</div><div class="list-time">18 min ago</div></div>
+              <span class="badge badge-info">action</span>
+            </div>
+            <div class="list-row">
+              <div><div class="list-name">Error 500 spike</div><div class="list-time">1 hr ago</div></div>
+              <span class="badge badge-danger">alert</span>
+            </div>
+            <div class="list-row">
+              <div><div class="list-name">Report generated</div><div class="list-time">3 hr ago</div></div>
+              <span class="badge badge-neutral">info</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>
